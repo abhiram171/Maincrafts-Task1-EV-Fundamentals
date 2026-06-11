@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Automobile Fundamentals and Electric Vehicles | D. Abhiram | Maincrafts Task 1</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+  :root {
+    --navy: #0B2447;
+    --navy-mid: #19376D;
+    --teal: #0EA5E9;
+    --teal-dark: #0284C7;
+    --green: #10B981;
+    --amber: #F59E0B;
+    --coral: #EF4444;
+    --bg: #F8FAFC;
+    --bg-card: #FFFFFF;
+    --text: #0F172A;
+    --text-muted: #64748B;
+    --border: #E2E8F0;
+    --accent-light: #EFF6FF;
+    --gradient-main: linear-gradient(135deg, #0B2447 0%, #19376D 50%, #0EA5E9 100%);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── COVER PAGE ── */
+  .cover {
+    background: var(--gradient-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 40px;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: rgba(14,165,233,0.12);
+  }
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -80px;
+    width: 350px; height: 350px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+  }
+
+  .cover-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 100px;
+    padding: 8px 20px;
+    color: rgba(255,255,255,0.9);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+  }
+
+  .cover-icon-wrap {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 24px;
+    padding: 28px;
+    margin-bottom: 36px;
+    display: inline-block;
+  }
+
+  .cover h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 52px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cover h1 span {
+    background: linear-gradient(90deg, #7DD3FC, #38BDF8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .cover-subtitle {
+    font-size: 18px;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 50px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cover-meta {
+    display: flex;
+    gap: 40px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .meta-item {
+    text-align: center;
+  }
+  .meta-item .label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 4px;
+  }
+  .meta-item .value {
+    font-size: 15px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.95);
+  }
+
+  .cover-divider {
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, #38BDF8, #7DD3FC);
+    border-radius: 2px;
+    margin: 30px auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── BODY ── */
+  .content {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 60px 40px;
+  }
+
+  /* ── SECTION HEADER ── */
+  .section {
+    margin-bottom: 56px;
+    page-break-inside: avoid;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .section-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .icon-navy { background: var(--navy); }
+  .icon-teal { background: #0284C7; }
+  .icon-green { background: #059669; }
+  .icon-amber { background: #D97706; }
+  .icon-coral { background: #DC2626; }
+  .icon-purple { background: #7C3AED; }
+
+  .section-title-wrap .num {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text-muted);
+    margin-bottom: 2px;
+  }
+  .section-title-wrap h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.2;
+  }
+
+  p { margin-bottom: 14px; color: #334155; }
+  p:last-child { margin-bottom: 0; }
+
+  h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--navy-mid);
+    margin: 20px 0 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* ── CARDS ── */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+  }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    border-radius: 16px 16px 0 0;
+  }
+  .card.accent-navy::before { background: var(--navy); }
+  .card.accent-teal::before { background: #0EA5E9; }
+  .card.accent-green::before { background: #10B981; }
+  .card.accent-amber::before { background: #F59E0B; }
+  .card.accent-purple::before { background: #8B5CF6; }
+  .card.accent-coral::before { background: #EF4444; }
+
+  .card-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+  }
+  .ci-navy { background: #EFF6FF; }
+  .ci-teal { background: #F0F9FF; }
+  .ci-green { background: #ECFDF5; }
+  .ci-amber { background: #FFFBEB; }
+  .ci-purple { background: #F5F3FF; }
+  .ci-coral { background: #FEF2F2; }
+
+  .card h4 {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+  .card p {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  /* ── BULLETS ── */
+  .bullet-list {
+    list-style: none;
+    margin: 16px 0;
+  }
+  .bullet-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid #F1F5F9;
+    font-size: 14px;
+    color: #334155;
+  }
+  .bullet-list li:last-child { border-bottom: none; }
+  .bullet-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--teal);
+    flex-shrink: 0;
+    margin-top: 7px;
+  }
+
+  /* ── HIGHLIGHT BOX ── */
+  .highlight {
+    background: var(--accent-light);
+    border-left: 4px solid var(--navy);
+    border-radius: 0 12px 12px 0;
+    padding: 16px 20px;
+    margin: 20px 0;
+    font-size: 14px;
+    color: #1E3A5F;
+    line-height: 1.6;
+  }
+
+  /* ── EV TYPE BADGES ── */
+  .ev-types {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0;
+  }
+  .ev-badge {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 18px;
+    flex: 1;
+    min-width: 170px;
+    text-align: center;
+  }
+  .ev-badge .abbr {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .ev-badge .full {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .ev-badge .example {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--teal-dark);
+    background: #F0F9FF;
+    border-radius: 6px;
+    padding: 2px 8px;
+    display: inline-block;
+  }
+
+  /* ── COMPARISON TABLE ── */
+  .comp-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    font-size: 13.5px;
+  }
+  .comp-table thead tr {
+    background: var(--navy);
+  }
+  .comp-table thead th {
+    padding: 14px 16px;
+    text-align: left;
+    color: #fff;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+  }
+  .comp-table thead th:nth-child(2) { color: #FCA5A5; }
+  .comp-table thead th:nth-child(3) { color: #6EE7B7; }
+  .comp-table thead th:nth-child(4) { color: #FDE68A; }
+  .comp-table tbody tr { transition: background 0.15s; }
+  .comp-table tbody tr:nth-child(even) { background: #F8FAFC; }
+  .comp-table tbody td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  .comp-table tbody td:first-child { font-weight: 600; color: var(--navy); }
+  .winner-ev {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #ECFDF5;
+    color: #065F46;
+    border-radius: 6px;
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .winner-ice {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #FEF3C7;
+    color: #92400E;
+    border-radius: 6px;
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  /* ── STAT ROW ── */
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 24px 0;
+  }
+  .stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    text-align: center;
+  }
+  .stat-card .big {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1;
+  }
+  .stat-card .big span { color: var(--teal); font-size: 20px; }
+  .stat-card .caption {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 6px;
+  }
+
+  /* ── TRENDS ── */
+  .trend-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 20px 0;
+  }
+  .trend-item {
+    display: flex;
+    gap: 14px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    align-items: flex-start;
+  }
+  .trend-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .trend-item h4 {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .trend-item p {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  /* ── CONCLUSION ── */
+  .conclusion-box {
+    background: var(--gradient-main);
+    border-radius: 20px;
+    padding: 40px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+  .conclusion-box::after {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 250px; height: 250px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+  }
+  .conclusion-box p { color: rgba(255,255,255,0.85); margin-bottom: 14px; line-height: 1.7; }
+  .conclusion-box p:last-child { margin: 0; }
+  .conclusion-box h3 {
+    color: white;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px;
+    margin-bottom: 18px;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 30px 40px;
+    font-size: 13px;
+    margin-top: 60px;
+  }
+  .footer strong { color: rgba(255,255,255,0.9); }
+
+  /* ── PRINT ── */
+  @media print {
+    body { background: white; }
+    .cover { page-break-after: always; min-height: 100vh; }
+    .section { page-break-inside: avoid; }
+    .footer { background: var(--navy) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .cover, .conclusion-box, .comp-table thead { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════ COVER PAGE ══════════════════ -->
+<div class="cover">
+  <div class="cover-badge">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+    Maincrafts Technology | Task 1
+  </div>
+
+  <div class="cover-icon-wrap">
+    <svg width="72" height="72" viewBox="0 0 72 72" fill="none">
+      <!-- Car silhouette -->
+      <rect x="8" y="38" width="56" height="16" rx="4" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/>
+      <path d="M16 38 L22 24 L50 24 L56 38Z" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" stroke-linejoin="round"/>
+      <!-- Wheels -->
+      <circle cx="20" cy="54" r="7" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.7)" stroke-width="2"/>
+      <circle cx="20" cy="54" r="3" fill="rgba(255,255,255,0.4)"/>
+      <circle cx="52" cy="54" r="7" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.7)" stroke-width="2"/>
+      <circle cx="52" cy="54" r="3" fill="rgba(255,255,255,0.4)"/>
+      <!-- Lightning bolt -->
+      <path d="M34 16 L30 26 L35 26 L31 36 L42 22 L37 22 L41 12Z" fill="#38BDF8" stroke="none"/>
+    </svg>
+  </div>
+
+  <h1>Automobile Fundamentals<br>&amp; <span>Electric Vehicles</span></h1>
+  <p class="cover-subtitle">A comprehensive technical overview of ICE and EV technology</p>
+  <div class="cover-divider"></div>
+
+  <div class="cover-meta">
+    <div class="meta-item">
+      <div class="label">Submitted by</div>
+      <div class="value">D. Abhiram</div>
+    </div>
+    <div class="meta-item">
+      <div class="label">Roll No.</div>
+      <div class="value">B23ME007</div>
+    </div>
+    <div class="meta-item">
+      <div class="label">College</div>
+      <div class="value">KITSW, Warangal</div>
+    </div>
+    <div class="meta-item">
+      <div class="label">Track</div>
+      <div class="value">Automobile &amp; EVs</div>
+    </div>
+    <div class="meta-item">
+      <div class="label">Date</div>
+      <div class="value">June 2026</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ CONTENT ══════════════════ -->
+<div class="content">
+
+  <!-- ─────────────── SECTION 1 ─────────────── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-navy">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><line x1="2" y1="12" x2="22" y2="12"/>
+        </svg>
+      </div>
+      <div class="section-title-wrap">
+        <div class="num">Section 01</div>
+        <h2>What is an Automobile?</h2>
+      </div>
+    </div>
+    <p>Put simply, an automobile is any vehicle that moves itself. No horses, no rails, no pushing required. The word comes from the Greek <em>autos</em> (self) and Latin <em>mobilis</em> (movable), which is a surprisingly elegant name for what is essentially a controlled explosion on wheels. In practice, an automobile is a road vehicle powered by an internal energy source, designed to carry people or goods from one place to another.</p>
+    <p>The story starts in 1885 when Karl Benz built the Patent-Motorwagen, a three-wheeled contraption with a 0.75 hp engine that could reach a terrifying 16 km/h. That was over 140 years ago. Today, the same basic idea of burn fuel, spin a shaft, turn wheels. This simple idea powers over a billion vehicles on the planet. What's remarkable is how much has stayed the same, and how rapidly that's now changing.</p>
+    <div class="highlight">
+      India sold over 4.2 million passenger vehicles in FY2024 to 25. We are one of the world's top three auto markets, yet EVs still account for just around 2.5% of those sales. That gap between potential and current reality is exactly why this field is so exciting to be entering right now.
+    </div>
+  </div>
+
+  <!-- ─────────────── SECTION 2 ─────────────── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-teal">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+        </svg>
+      </div>
+      <div class="section-title-wrap">
+        <div class="num">Section 02</div>
+        <h2>Major Systems of a Conventional Automobile</h2>
+      </div>
+    </div>
+    <p>One of the first things you notice when you study an ICE vehicle closely is how many completely different engineering disciplines had to collaborate to make it work. Thermodynamics, fluid mechanics, electrical engineering, materials science. All of it packed into a single machine that most people drive to the grocery store without a second thought. Here's what's actually happening under the hood:</p>
+
+    <div class="card-grid">
+      <div class="card accent-navy">
+        <div class="card-icon ci-navy">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B2447" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+        </div>
+        <h4>Engine (Power Plant)</h4>
+        <p>4-stroke ICE converts chemical energy to mechanical energy through the Intake, Compression, Power and Exhaust cycles</p>
+      </div>
+      <div class="card accent-teal">
+        <div class="card-icon ci-teal">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <h4>Transmission System</h4>
+        <p>Gearbox, driveshaft, differential, and axles transfer and control engine torque to the drive wheels</p>
+      </div>
+      <div class="card accent-green">
+        <div class="card-icon ci-green">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </div>
+        <h4>Steering System</h4>
+        <p>Rack-and-pinion or power-assisted steering converts driver input into precise directional wheel movement</p>
+      </div>
+      <div class="card accent-amber">
+        <div class="card-icon ci-amber">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+        </div>
+        <h4>Braking System</h4>
+        <p>Disc/drum brakes with ABS use hydraulic pressure to safely slow or stop the vehicle</p>
+      </div>
+      <div class="card accent-purple">
+        <div class="card-icon ci-purple">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+        </div>
+        <h4>Suspension System</h4>
+        <p>Coil springs, shock absorbers and linkages absorb road shocks ensuring comfort and stability</p>
+      </div>
+      <div class="card accent-coral">
+        <div class="card-icon ci-coral">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </div>
+        <h4>Electrical System</h4>
+        <p>12V battery, alternator, starter motor and ECU power all electronics and sensors in the vehicle</p>
+      </div>
+    </div>
+
+    <div class="card accent-navy" style="margin-top:0">
+      <div class="card-icon ci-navy">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B2447" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-8 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>
+      </div>
+      <h4>Fuel &amp; Exhaust System</h4>
+      <p>Delivers petrol or diesel to the engine and expels combustion gases including CO2, NOx and CO via the muffler and catalytic converter. An average ICE emits 2.3 kg of CO2 per litre of fuel burned.</p>
+    </div>
+  </div>
+
+  <!-- ─────────────── SECTION 3 ─────────────── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-green">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+        </svg>
+      </div>
+      <div class="section-title-wrap">
+        <div class="num">Section 03</div>
+        <h2>What is an Electric Vehicle (EV)?</h2>
+      </div>
+    </div>
+    <p>An Electric Vehicle runs on electricity stored in a battery pack rather than burning fuel. That single difference cascades into almost everything. No exhaust pipe, no oil changes, no gear changes, and a driving experience that genuinely feels different. The silence catches people off guard the first time. So does the instant torque.</p>
+    <p>The umbrella term "EV" actually covers a pretty wide family of vehicles depending on how much of the powertrain is electric and whether there's a combustion engine involved at all:</p>
+
+    <div class="ev-types">
+      <div class="ev-badge">
+        <div class="abbr">BEV</div>
+        <div class="full">Battery Electric Vehicle</div>
+        <div class="example">Tata Nexon EV, Tesla Model 3</div>
+      </div>
+      <div class="ev-badge">
+        <div class="abbr">PHEV</div>
+        <div class="full">Plug-in Hybrid EV</div>
+        <div class="example">Toyota Prius PHEV</div>
+      </div>
+      <div class="ev-badge">
+        <div class="abbr">HEV</div>
+        <div class="full">Hybrid Electric Vehicle</div>
+        <div class="example">Toyota Camry Hybrid</div>
+      </div>
+      <div class="ev-badge">
+        <div class="abbr">FCEV</div>
+        <div class="full">Fuel Cell Electric Vehicle</div>
+        <div class="example">Toyota Mirai</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─────────────── SECTION 4: EV COMPONENTS ─────────────── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-teal">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="7" width="20" height="14" rx="2"/><line x1="16" y1="2" x2="16" y2="7"/><line x1="8" y1="2" x2="8" y2="7"/>
+        </svg>
+      </div>
+      <div class="section-title-wrap">
+        <div class="num">Section 04</div>
+        <h2>Major Components of an Electric Vehicle</h2>
+      </div>
+    </div>
+
+    <p>If the ICE vehicle is a combustion orchestra, an EV is more like a circuit board that happens to have wheels. There are far fewer moving parts, which is both a strength and an engineering challenge. All the complexity shifts from mechanical to electrical and software. Here's what's actually inside:</p>
+
+    <ul class="bullet-list">
+      <li>
+        <div class="bullet-dot" style="background:#0B2447"></div>
+        <div><strong>Battery Pack (Li-ion):</strong> This is the most expensive single component and the one that determines range, resale value, and how anxious you feel when the indicator drops below 20%. Modern packs are organised as cells to modules to pack, typically at 400V or 800V DC. City EVs start around 40 kWh; long-range variants push past 100 kWh.</div>
+      </li>
+      <li>
+        <div class="bullet-dot" style="background:#0284C7"></div>
+        <div><strong>Electric Motor (PMSM / Induction):</strong> This is where the magic happens. Unlike a petrol engine that needs to rev up before it delivers torque, an electric motor produces maximum torque from zero RPM. That's why an EV feels so responsive off the line. PMSMs are common in passenger EVs; induction motors (famously used in Tesla's rear-drive) are more robust for higher loads.</div>
+      </li>
+      <li>
+        <div class="bullet-dot" style="background:#059669"></div>
+        <div><strong>Inverter / Power Electronics:</strong> The battery speaks DC; the motor prefers AC. The inverter handles that conversion in real-time, adjusting frequency and amplitude thousands of times per second to control exactly how the motor behaves. It's one of the most thermally demanding components in the car.</div>
+      </li>
+      <li>
+        <div class="bullet-dot" style="background:#7C3AED"></div>
+        <div><strong>On-Board Charger (OBC):</strong> When you plug into a regular socket or a Level 2 wallbox, the OBC converts that AC supply to DC for the battery. DC fast chargers bypass it entirely and push DC straight in, which is why they're so much quicker but also much more expensive to install.</div>
+      </li>
+      <li>
+        <div class="bullet-dot" style="background:#D97706"></div>
+        <div><strong>Battery Management System (BMS):</strong> You could argue this is the most safety-critical piece of software in the vehicle. It watches every cell's voltage, temperature, and current simultaneously, prevents overcharging and deep discharge, balances cells against each other, and steps in to prevent thermal runaway, a failure mode that can be catastrophic if left unchecked.</div>
+      </li>
+      <li>
+        <div class="bullet-dot" style="background:#EF4444"></div>
+        <div><strong>Regenerative Braking:</strong> When you lift off the accelerator or brake, the motor reverses into generator mode and puts energy back into the battery. On a mixed urban-highway drive, regen can recover 10 to 25% of the energy that would otherwise be lost as heat. It's also why EV brake pads last so much longer.</div>
+      </li>
+      <li>
+        <div class="bullet-dot" style="background:#0EA5E9"></div>
+        <div><strong>Thermal Management System:</strong> Lithium-ion batteries have a preferred temperature window of roughly 20 to 40 degrees C for optimal performance. Too cold and the range drops sharply; too hot and cell degradation accelerates. The thermal system uses liquid cooling loops (or air in simpler designs) to keep everything in that sweet spot.</div>
+      </li>
+      <li>
+        <div class="bullet-dot" style="background:#0B2447"></div>
+        <div><strong>Vehicle Control Unit (VCU):</strong> The central nervous system. Every time you press the accelerator, brake, or flip on the wipers, the VCU is deciding how to respond and communicating those decisions to every other subsystem. In modern EVs, this is also the gateway for over-the-air software updates.</div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- ─────────────── SECTION 5: BLOCK DIAGRAM ─────────────── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-navy">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+        </svg>
+      </div>
+      <div class="section-title-wrap">
+        <div class="num">Section 05</div>
+        <h2>EV System Architecture and Block Diagram</h2>
+      </div>
+    </div>
+    <p>Looking at the block diagram below is one of the clearest ways to understand why EVs are so different from ICE vehicles at a system level. Notice how most of the energy flow is electrical while the mechanical part only starts at the motor output shaft. That shift from a mechanical-first to an electrical-first design is what makes EV design so interesting from an engineering standpoint.</p>
+
+    <!-- SVG Block Diagram — pixel-perfect, all text strictly inside boxes -->
+    <svg viewBox="0 0 820 780" style="width:100%;display:block;margin:24px 0;border-radius:16px;border:1px solid #E2E8F0;background:#F8FAFC;" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- Arrow markers -->
+        <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M1 1L9 5L1 9" fill="none" stroke="#0284C7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+        <marker id="arw-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M1 1L9 5L1 9" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+        <!-- ClipPaths for every box so text CANNOT escape -->
+        <clipPath id="cp-grid">    <rect x="32"  y="62"  width="156" height="60" rx="8"/></clipPath>
+        <clipPath id="cp-solar">   <rect x="212" y="62"  width="156" height="60" rx="8"/></clipPath>
+        <clipPath id="cp-dc">      <rect x="392" y="62"  width="196" height="60" rx="8"/></clipPath>
+        <clipPath id="cp-obc">     <rect x="32"  y="160" width="230" height="72" rx="8"/></clipPath>
+        <clipPath id="cp-bms">     <rect x="288" y="160" width="230" height="72" rx="8"/></clipPath>
+        <clipPath id="cp-vcu">     <rect x="544" y="160" width="230" height="72" rx="8"/></clipPath>
+        <clipPath id="cp-bat">     <rect x="32"  y="268" width="756" height="80" rx="10"/></clipPath>
+        <clipPath id="cp-inv">     <rect x="32"  y="388" width="230" height="72" rx="8"/></clipPath>
+        <clipPath id="cp-vcu2">    <rect x="544" y="388" width="230" height="72" rx="8"/></clipPath>
+        <clipPath id="cp-motor">   <rect x="32"  y="500" width="756" height="68" rx="10"/></clipPath>
+        <clipPath id="cp-drive">   <rect x="32"  y="608" width="356" height="60" rx="8"/></clipPath>
+        <clipPath id="cp-regen">   <rect x="412" y="608" width="376" height="60" rx="8"/></clipPath>
+      </defs>
+
+      <!-- ═══ TITLE ═══ -->
+      <text x="410" y="34" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#0B2447">Battery Electric Vehicle — System Architecture</text>
+
+      <!-- ═══ ROW 1: POWER SOURCES ═══ -->
+
+      <!-- AC Grid box -->
+      <rect x="32" y="62" width="156" height="60" rx="8" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+      <g clip-path="url(#cp-grid)">
+        <text x="110" y="88"  text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#1E40AF">AC GRID</text>
+        <text x="110" y="106" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#3B82F6">230V / 50Hz</text>
+      </g>
+
+      <!-- Solar / Renewable box -->
+      <rect x="212" y="62" width="156" height="60" rx="8" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.5"/>
+      <g clip-path="url(#cp-solar)">
+        <text x="290" y="88"  text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#92400E">SOLAR / RENEWABLE</text>
+        <text x="290" y="106" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#D97706">Clean energy source</text>
+      </g>
+
+      <!-- DC Fast Charger box -->
+      <rect x="392" y="62" width="196" height="60" rx="8" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.5"/>
+      <g clip-path="url(#cp-dc)">
+        <text x="490" y="88"  text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#065F46">DC FAST CHARGER</text>
+        <text x="490" y="106" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#10B981">50 to 350 kW</text>
+      </g>
+
+      <!-- Arrows row1 to row2 -->
+      <line x1="110" y1="122" x2="110" y2="158" stroke="#0284C7" stroke-width="1.5" marker-end="url(#arw)"/>
+      <line x1="290" y1="122" x2="290" y2="158" stroke="#0284C7" stroke-width="1.5" marker-end="url(#arw)"/>
+      <line x1="490" y1="122" x2="660" y2="158" stroke="#0284C7" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arw)"/>
+
+      <!-- ═══ ROW 2: OBC + BMS + VCU ═══ -->
+
+      <!-- OBC box -->
+      <rect x="32" y="160" width="230" height="72" rx="8" fill="#0B2447" stroke="#3B82F6" stroke-width="1.5"/>
+      <g clip-path="url(#cp-obc)">
+        <text x="147" y="183" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#93C5FD">ON-BOARD CHARGER (OBC)</text>
+        <text x="147" y="200" text-anchor="middle" font-family="Arial,sans-serif" font-size="9.5" fill="#60A5FA">AC to DC Conversion</text>
+        <text x="147" y="216" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#7DD3FC">Level 1 and 2 Charging</text>
+      </g>
+
+      <!-- BMS box -->
+      <rect x="288" y="160" width="230" height="72" rx="8" fill="#0B2447" stroke="#3B82F6" stroke-width="1.5"/>
+      <g clip-path="url(#cp-bms)">
+        <text x="403" y="183" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#93C5FD">BATTERY MGMT SYSTEM</text>
+        <text x="403" y="200" text-anchor="middle" font-family="Arial,sans-serif" font-size="9.5" fill="#60A5FA">Voltage, Temp, SoC Monitor</text>
+        <text x="403" y="216" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#7DD3FC">Safety and Cell Balancing</text>
+      </g>
+
+      <!-- VCU box (top row) -->
+      <rect x="544" y="160" width="230" height="72" rx="8" fill="#0B2447" stroke="#3B82F6" stroke-width="1.5"/>
+      <g clip-path="url(#cp-vcu)">
+        <text x="659" y="183" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#93C5FD">VEHICLE CONTROL UNIT</text>
+        <text x="659" y="200" text-anchor="middle" font-family="Arial,sans-serif" font-size="9.5" fill="#60A5FA">Central System Coordinator</text>
+        <text x="659" y="216" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#7DD3FC">OTA Software Updates</text>
+      </g>
+
+      <!-- Row 2 signal lines -->
+      <line x1="262" y1="196" x2="288" y2="196" stroke="#0EA5E9" stroke-width="1" stroke-dasharray="4,3"/>
+      <line x1="518" y1="196" x2="544" y2="196" stroke="#0EA5E9" stroke-width="1" stroke-dasharray="4,3"/>
+
+      <!-- Arrows row2 to battery -->
+      <line x1="147" y1="232" x2="200" y2="266" stroke="#0284C7" stroke-width="1.5" marker-end="url(#arw)"/>
+      <line x1="403" y1="232" x2="403" y2="266" stroke="#0284C7" stroke-width="1.5" marker-end="url(#arw)"/>
+      <line x1="659" y1="232" x2="610" y2="266" stroke="#0284C7" stroke-width="1.5" marker-end="url(#arw)"/>
+
+      <!-- ═══ ROW 3: BATTERY PACK ═══ -->
+      <rect x="32" y="268" width="756" height="80" rx="10" fill="#19376D" stroke="#2563EB" stroke-width="2"/>
+      <g clip-path="url(#cp-bat)">
+        <!-- Mini cell icons -->
+        <rect x="48"  y="288" width="22" height="36" rx="3" fill="#2563EB" stroke="#60A5FA" stroke-width="0.8"/>
+        <rect x="76"  y="288" width="22" height="36" rx="3" fill="#2563EB" stroke="#60A5FA" stroke-width="0.8"/>
+        <rect x="104" y="288" width="22" height="36" rx="3" fill="#2563EB" stroke="#60A5FA" stroke-width="0.8"/>
+        <rect x="132" y="288" width="22" height="36" rx="3" fill="#2563EB" stroke="#60A5FA" stroke-width="0.8"/>
+        <!-- Main label — centred in the right portion -->
+        <text x="500" y="296" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="white">HIGH-VOLTAGE BATTERY PACK (Li-Ion)</text>
+        <text x="500" y="314" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#93C5FD">40 kWh to 100 kWh   |   Cell to Module to Pack   |   400V to 800V DC</text>
+        <text x="500" y="330" text-anchor="middle" font-family="Arial,sans-serif" font-size="9.5" fill="#60A5FA">Thermal Management System included</text>
+      </g>
+
+      <!-- Arrows battery to row4 -->
+      <line x1="210" y1="348" x2="180" y2="386" stroke="#0284C7" stroke-width="1.5" marker-end="url(#arw)"/>
+      <line x1="610" y1="348" x2="640" y2="386" stroke="#0284C7" stroke-width="1.5" marker-end="url(#arw)"/>
+
+      <!-- ═══ ROW 4: INVERTER + VCU ═══ -->
+
+      <!-- Inverter box -->
+      <rect x="32" y="388" width="230" height="72" rx="8" fill="#0C4A6E" stroke="#0284C7" stroke-width="1.5"/>
+      <g clip-path="url(#cp-inv)">
+        <text x="147" y="411" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#7DD3FC">INVERTER / POWER ELECTRONICS</text>
+        <text x="147" y="428" text-anchor="middle" font-family="Arial,sans-serif" font-size="9.5" fill="#38BDF8">DC to 3-phase AC Conversion</text>
+        <text x="147" y="445" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#7DD3FC">Motor Speed and Torque Control</text>
+      </g>
+
+      <!-- VCU row 4 box -->
+      <rect x="544" y="388" width="230" height="72" rx="8" fill="#0C4A6E" stroke="#0284C7" stroke-width="1.5"/>
+      <g clip-path="url(#cp-vcu2)">
+        <text x="659" y="411" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#7DD3FC">VEHICLE CONTROL UNIT (VCU)</text>
+        <text x="659" y="428" text-anchor="middle" font-family="Arial,sans-serif" font-size="9.5" fill="#38BDF8">Central System Coordinator</text>
+        <text x="659" y="445" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#7DD3FC">OTA-Updateable Software</text>
+      </g>
+
+      <!-- Signal line between inverter and VCU -->
+      <line x1="262" y1="424" x2="544" y2="424" stroke="#0EA5E9" stroke-width="1" stroke-dasharray="5,3"/>
+
+      <!-- Arrow from inverter to motor -->
+      <line x1="147" y1="460" x2="250" y2="498" stroke="#0284C7" stroke-width="1.5" marker-end="url(#arw)"/>
+
+      <!-- ═══ ROW 5: ELECTRIC MOTOR ═══ -->
+      <rect x="32" y="500" width="756" height="68" rx="10" fill="#0C4A6E" stroke="#0EA5E9" stroke-width="2"/>
+      <g clip-path="url(#cp-motor)">
+        <!-- Motor circle icon -->
+        <circle cx="80"  cy="534" r="20" fill="none" stroke="#38BDF8" stroke-width="2"/>
+        <circle cx="80"  cy="534" r="11" fill="#0284C7"/>
+        <circle cx="80"  cy="534" r="4"  fill="#7DD3FC"/>
+        <!-- Motor text -->
+        <text x="430" y="525" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="white">ELECTRIC MOTOR (PMSM / Induction)</text>
+        <text x="430" y="543" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#93C5FD">Converts Electrical Energy to Mechanical Energy (Torque)</text>
+        <text x="430" y="559" text-anchor="middle" font-family="Arial,sans-serif" font-size="9.5" fill="#60A5FA">Instant Torque from Zero RPM   |   85 to 90% Efficiency</text>
+      </g>
+
+      <!-- Arrow motor to drivetrain -->
+      <line x1="300" y1="568" x2="220" y2="606" stroke="#0284C7" stroke-width="1.5" marker-end="url(#arw)"/>
+      <!-- Arrow motor to regen -->
+      <line x1="560" y1="568" x2="620" y2="606" stroke="#059669" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arw-green)"/>
+
+      <!-- ═══ ROW 6: DRIVETRAIN + REGEN ═══ -->
+
+      <!-- Drivetrain box -->
+      <rect x="32" y="608" width="356" height="60" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+      <g clip-path="url(#cp-drive)">
+        <text x="210" y="632" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#0B2447">DRIVETRAIN AND WHEELS</text>
+        <text x="210" y="650" text-anchor="middle" font-family="Arial,sans-serif" font-size="9.5" fill="#475569">Gearbox to Axles to Drive Wheels</text>
+      </g>
+
+      <!-- Regen box -->
+      <rect x="412" y="608" width="376" height="60" rx="8" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.5"/>
+      <g clip-path="url(#cp-regen)">
+        <text x="600" y="632" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#065F46">REGENERATIVE BRAKING</text>
+        <text x="600" y="650" text-anchor="middle" font-family="Arial,sans-serif" font-size="9.5" fill="#047857">Kinetic Energy back to Battery  (10 to 25% Recovery)</text>
+      </g>
+
+      <!-- Regen curved arrow back to battery -->
+      <path d="M788 638 Q808 638 808 308 Q808 268 790 268" fill="none" stroke="#059669" stroke-width="1.5" stroke-dasharray="6,3" marker-end="url(#arw-green)"/>
+
+      <!-- ═══ LEGEND ═══ -->
+      <line x1="32"  y1="706" x2="58"  y2="706" stroke="#0284C7" stroke-width="2"/>
+      <text x="64"  y="710" font-family="Arial,sans-serif" font-size="9" fill="#334155">Primary power flow</text>
+      <line x1="180" y1="706" x2="206" y2="706" stroke="#059669" stroke-width="2" stroke-dasharray="5,2"/>
+      <text x="212" y="710" font-family="Arial,sans-serif" font-size="9" fill="#334155">Regeneration path</text>
+      <line x1="340" y1="706" x2="366" y2="706" stroke="#0EA5E9" stroke-width="1.5" stroke-dasharray="4,2"/>
+      <text x="372" y="710" font-family="Arial,sans-serif" font-size="9" fill="#334155">Signal / control</text>
+
+      <!-- Caption -->
+      <text x="410" y="730" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#94A3B8">Figure 1: BEV system block diagram showing energy and control flow</text>
+    </svg>
+  </div>
+
+  <!-- ─────────────── SECTION 6: WORKING PRINCIPLE ─────────────── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-amber">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14.5 10c-.83 0-1.5-.67-1.5-1.5v-5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5z"/>
+          <path d="M20.5 10H19V8.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
+          <path d="M9.5 14c.83 0 1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5S8 21.33 8 20.5v-5c0-.83.67-1.5 1.5-1.5z"/>
+          <path d="M3.5 14H5v1.5c0 .83-.67 1.5-1.5 1.5S2 16.33 2 15.5 2.67 14 3.5 14z"/>
+          <path d="M14 14.5c0-.83.67-1.5 1.5-1.5h5c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5h-5c-.83 0-1.5-.67-1.5-1.5z"/>
+          <path d="M15.5 19H14v1.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5-.67-1.5-1.5-1.5z"/>
+          <path d="M10 9.5C10 8.67 9.33 8 8.5 8h-5C2.67 8 2 8.67 2 9.5S2.67 11 3.5 11h5c.83 0 1.5-.67 1.5-1.5z"/>
+          <path d="M8.5 5H10V3.5C10 2.67 9.33 2 8.5 2S7 2.67 7 3.5 7.67 5 8.5 5z"/>
+        </svg>
+      </div>
+      <div class="section-title-wrap">
+        <div class="num">Section 06</div>
+        <h2>Working Principle: ICE vs Electric Vehicle</h2>
+      </div>
+    </div>
+
+    <h3>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+      How an ICE Vehicle Works
+    </h3>
+    <p>At its core, an ICE engine is a device for turning small controlled explosions into rotation. Fuel is injected into the combustion chamber and ignited, either by a spark plug in petrol engines or by the heat of compression in diesels. The expanding gas forces the piston downward, which rotates the crankshaft, which eventually spins the wheels through the gearbox and driveshaft.</p>
+    <p>The four-stroke cycle goes: <em>Intake</em> (air-fuel mix enters), <em>Compression</em> (it's squeezed to about 1/10th its volume), <em>Power</em> (ignition, piston slammed down), and <em>Exhaust</em> (burnt gases swept out). This happens hundreds of times per minute, per cylinder. Despite its brilliance, the process is inherently inefficient. About 70% of the fuel's energy escapes as heat rather than motion. That is not a flaw waiting to be fixed. It is a fundamental thermodynamic limit of combustion.</p>
+
+    <h3>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      How an EV Works
+    </h3>
+    <p>An EV's working principle is conceptually simpler, though the electronics involved are anything but simple. The battery stores energy as DC. When you press the accelerator, the VCU tells the inverter to convert that DC into precisely controlled 3-phase AC, which drives the electric motor at the commanded torque and speed. The motor's shaft connects directly to the wheels, usually through a single fixed-ratio reduction gear (no clutch, no gearshifts). The whole chain from battery electron to wheel rotation is around 85 to 90% efficient.</p>
+    <p>What makes EVs genuinely different to drive is that torque is available instantly, from zero RPM. There's no waiting for the engine to spool up. When you brake, the motor flips into reverse-generator mode and starts feeding energy back into the battery. It is a fundamentally more elegant energy loop than the ICE's one-way burn and exhaust cycle.</p>
+  </div>
+
+  <!-- ─────────────── SECTION 7: COMPARISON ─────────────── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-purple">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
+        </svg>
+      </div>
+      <div class="section-title-wrap">
+        <div class="num">Section 07</div>
+        <h2>ICE vs Electric Vehicle Comparison</h2>
+      </div>
+    </div>
+
+    <p>The simplest way to understand why EVs are gaining ground so fast is to put the two technologies side by side. Some differences are obvious like emissions and noise, but a few numbers in this table are genuinely surprising when you see them together for the first time. The efficiency gap especially: an ICE wastes roughly 70 cents of every rupee worth of fuel as heat. An EV wastes about 10 to 15 paise. That's a profound engineering difference, not just a marketing claim.</p>
+
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th>Parameter</th>
+          <th>🔥 ICE Vehicle</th>
+          <th>⚡ Electric Vehicle</th>
+          <th>Winner</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Fuel / Energy Source</td><td>Petrol / Diesel</td><td>Electricity (Battery)</td><td><span class="winner-ev">⚡ EV (cleaner)</span></td></tr>
+        <tr><td>Tailpipe Emissions</td><td>High CO₂, NOx, CO</td><td>Zero at point of use</td><td><span class="winner-ev">⚡ EV</span></td></tr>
+        <tr><td>Energy Efficiency</td><td>25 to 30%</td><td>85 to 90%</td><td><span class="winner-ev">⚡ EV</span></td></tr>
+        <tr><td>Running Cost / km</td><td>High (fuel costs)</td><td>Low (electricity)</td><td><span class="winner-ev">⚡ EV</span></td></tr>
+        <tr><td>Maintenance</td><td>Complex (oil, filters)</td><td>Minimal (fewer parts)</td><td><span class="winner-ev">⚡ EV</span></td></tr>
+        <tr><td>Refuel / Recharge</td><td>2 to 5 minutes</td><td>30 min to 8 hours</td><td><span class="winner-ice">🔥 ICE</span></td></tr>
+        <tr><td>Range per Full Tank/Charge</td><td>500 to 700 km</td><td>300 to 600 km</td><td><span class="winner-ice">🔥 ICE (currently)</span></td></tr>
+        <tr><td>Noise Level</td><td>High engine noise</td><td>Near-silent</td><td><span class="winner-ev">⚡ EV</span></td></tr>
+        <tr><td>Upfront Purchase Cost</td><td>Lower</td><td>Higher (battery)</td><td><span class="winner-ice">🔥 ICE (currently)</span></td></tr>
+        <tr><td>Acceleration Response</td><td>Delayed (RPM build)</td><td>Instant torque</td><td><span class="winner-ev">⚡ EV</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ─────────────── SECTION 8 & 9: ADV + CHALLENGES ─────────────── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-green">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+      </div>
+      <div class="section-title-wrap">
+        <div class="num">Section 08 and 09</div>
+        <h2>Advantages &amp; Challenges of EVs</h2>
+      </div>
+    </div>
+
+    <p>The honest answer to "should I buy an EV?" is: it depends on where you live, how much you drive, and whether you can charge at home. Here's a clear-eyed look at both sides, without any sales pitch from either camp.</p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:20px 0;">
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;">
+          <div style="width:32px;height:32px;border-radius:8px;background:#ECFDF5;display:flex;align-items:center;justify-content:center;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;color:#065F46;">Advantages</span>
+        </div>
+        <ul class="bullet-list">
+          <li><div class="bullet-dot" style="background:#059669"></div><div style="font-size:13.5px"><strong>Zero tailpipe emissions:</strong> Cities like Delhi and Hyderabad with air quality problems stand to benefit enormously from EV adoption at scale.</div></li>
+          <li><div class="bullet-dot" style="background:#059669"></div><div style="font-size:13.5px"><strong>Far better efficiency:</strong> 85 to 90% of battery energy reaches the wheels. With an ICE, you are lucky if 30% does. The rest is heat out the exhaust.</div></li>
+          <li><div class="bullet-dot" style="background:#059669"></div><div style="font-size:13.5px"><strong>Dramatically lower running costs:</strong> In India, charging an EV costs roughly Rs 1 to 1.5 per km compared to Rs 5 to 7 per km for petrol. That difference adds up fast.</div></li>
+          <li><div class="bullet-dot" style="background:#059669"></div><div style="font-size:13.5px"><strong>Much less maintenance:</strong> No engine oil, no coolant flushes, no timing belt, no clutch wear. An EV's mechanical system is elegantly simple.</div></li>
+          <li><div class="bullet-dot" style="background:#059669"></div><div style="font-size:13.5px"><strong>Instant, smooth torque:</strong> There's no gear change jolt, no lag waiting for RPM. The power is always exactly where you want it.</div></li>
+          <li><div class="bullet-dot" style="background:#059669"></div><div style="font-size:13.5px"><strong>Energy recovery while braking:</strong> Regenerative braking is not just clever engineering. It meaningfully extends range in stop-and-go city traffic.</div></li>
+        </ul>
+      </div>
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;">
+          <div style="width:32px;height:32px;border-radius:8px;background:#FEF2F2;display:flex;align-items:center;justify-content:center;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/><circle cx="12" cy="12" r="10"/></svg>
+          </div>
+          <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;color:#991B1B;">Challenges</span>
+        </div>
+        <ul class="bullet-list">
+          <li><div class="bullet-dot" style="background:#DC2626"></div><div style="font-size:13.5px"><strong>Range anxiety is real:</strong> Most affordable EVs do 250 to 400 km per charge. That's fine for 95% of daily use, but long highway trips still require planning.</div></li>
+          <li><div class="bullet-dot" style="background:#DC2626"></div><div style="font-size:13.5px"><strong>Charging takes time:</strong> A petrol stop is 5 minutes. Even DC fast charging takes 30 to 45 minutes for a meaningful top-up. Behaviour change is required.</div></li>
+          <li><div class="bullet-dot" style="background:#DC2626"></div><div style="font-size:13.5px"><strong>Higher purchase price:</strong> The battery pack alone can cost Rs 4 to 8 lakh. Government subsidies help, but EVs still carry a significant upfront premium.</div></li>
+          <li><div class="bullet-dot" style="background:#DC2626"></div><div style="font-size:13.5px"><strong>Charging infrastructure gaps:</strong> In metros, this is improving fast. In smaller towns and rural areas across India, public chargers remain scarce.</div></li>
+          <li><div class="bullet-dot" style="background:#DC2626"></div><div style="font-size:13.5px"><strong>Battery degradation over time:</strong> Capacity slowly reduces year on year, affecting resale value and range. Most manufacturers warrant 70 to 80% capacity retention over 8 years.</div></li>
+          <li><div class="bullet-dot" style="background:#DC2626"></div><div style="font-size:13.5px"><strong>Clean only if the grid is clean:</strong> An EV charged on coal-heavy electricity isn't as green as the marketing suggests. India's grid is improving, but this matters.</div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─────────────── SECTION 10: TRENDS ─────────────── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-teal">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+        </svg>
+      </div>
+      <div class="section-title-wrap">
+        <div class="num">Section 10</div>
+        <h2>Current Trends in the EV Industry</h2>
+      </div>
+    </div>
+
+    <p>The EV industry in 2025 and 2026 is moving faster than almost any technology sector. Studying these trends is directly relevant to what companies are hiring for right now, and to how the field is evolving globally.</p>
+
+    <div class="trend-list">
+      <div class="trend-item">
+        <div class="trend-icon" style="background:#EFF6FF;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="6" width="23" height="13" rx="2" ry="2"/><polyline points="7 6 7 4 17 4 17 6"/></svg>
+        </div>
+        <div>
+          <h4>Solid-State Batteries: The Next Big Leap</h4>
+          <p>Current Li-ion batteries use a liquid electrolyte, which limits energy density and creates fire risk. Solid-state batteries replace that with a solid material, enabling much higher energy density, faster charging, and better safety. Toyota has been promising commercial production by 2027 to 2028. If it lands, it could do for EVs what the smartphone did for mobile internet.</p>
+        </div>
+      </div>
+      <div class="trend-item">
+        <div class="trend-icon" style="background:#F0FDF4;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V12m0 0V2m0 10H2m10 0h10"/></svg>
+        </div>
+        <div>
+          <h4>Vehicle-to-Grid (V2G): Your Car as a Power Plant</h4>
+          <p>V2G technology lets EVs push electricity back into the home or the grid during peak demand. A 60 kWh car battery could power a typical Indian home for 3 to 4 days. This transforms EVs from consumers of electricity into active participants in the energy system, which is a fascinating convergence of mobility and infrastructure.</p>
+        </div>
+      </div>
+      <div class="trend-item">
+        <div class="trend-icon" style="background:#FFFBEB;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </div>
+        <div>
+          <h4>Ultra-Fast Charging: Closing the Petrol Station Gap</h4>
+          <p>350 kW DC fast chargers can now top up a compatible EV to 80% in under 15 minutes. Tata Power EZ Charge and BPCL are rapidly expanding India's network. The refuel time advantage that ICE cars have held for 100 years is shrinking fast. For city drivers who charge at home overnight, it already does not matter.</p>
+        </div>
+      </div>
+      <div class="trend-item">
+        <div class="trend-icon" style="background:#F5F3FF;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+        </div>
+        <div>
+          <h4>Battery Swapping: Solving the Charging Time Problem</h4>
+          <p>Instead of waiting to charge, battery swapping lets you pull into a station, swap your depleted pack for a fully charged one, and drive off in under 5 minutes, which is closer to a petrol stop experience. Companies like Sun Mobility and Gogoro are building swapping networks in India, particularly for two-wheelers and last-mile delivery vehicles where downtime is costly.</p>
+        </div>
+      </div>
+      <div class="trend-item">
+        <div class="trend-icon" style="background:#FFF1F2;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </div>
+        <div>
+          <h4>India's EV Push: FAME-II and Beyond</h4>
+          <p>The Government of India's FAME-II scheme and the PLI (Production-Linked Incentive) programme for advanced battery chemistry have materially changed the economics of EVs in India. Tata Motors, Ola Electric, Ather Energy, and TVS are all expanding aggressively. India's target of 30% EV penetration by 2030 looked ambitious in 2022 but it looks more achievable every year.</p>
+        </div>
+      </div>
+      <div class="trend-item">
+        <div class="trend-icon" style="background:#F0F9FF;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <div>
+          <h4>Software-Defined Vehicles: The Car as a Platform</h4>
+          <p>Tesla proved that a car can get meaningfully better after you buy it, through over-the-air software updates. Now every major OEM is restructuring around this model. EVs are becoming software platforms that happen to have wheels, and that shift requires engineers who understand both hardware and software systems, which is the kind of interdisciplinary thinking that the Automobile &amp; EV field increasingly demands.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-card">
+        <div class="big">10M<span>+</span></div>
+        <div class="caption">EVs sold globally in 2023 (IEA)</div>
+      </div>
+      <div class="stat-card">
+        <div class="big">30<span>%</span></div>
+        <div class="caption">India's EV penetration target by 2030</div>
+      </div>
+      <div class="stat-card">
+        <div class="big">350<span>kW</span></div>
+        <div class="caption">Max current DC fast charger output</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─────────────── SECTION 11: CONCLUSION ─────────────── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-coral">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+        </svg>
+      </div>
+      <div class="section-title-wrap">
+        <div class="num">Section 11</div>
+        <h2>Conclusion</h2>
+      </div>
+    </div>
+
+    <div class="conclusion-box">
+      <h3>The Road Ahead: From Combustion to Current</h3>
+      <p>The automobile industry is experiencing its most significant transformation in 140 years. Internal Combustion Engine vehicles, while mechanically mature, face mounting pressure from climate goals, rising fuel costs, and tightening emissions regulations. Studying how they work and understanding their limits is the essential starting point for anyone entering this field.</p>
+      <p>Electric Vehicles offer a compelling path forward: higher energy efficiency, zero direct emissions, lower running costs, and a fundamentally different relationship between the vehicle and digital systems. The challenges are real too, including battery cost, charging time and infrastructure, but the trajectory is clear. Battery prices have dropped over 90% in the last decade and that trend isn't stopping.</p>
+      <p>What I found most interesting while working through this task is how the shift from ICE to EV is not just a change of fuel. It is a complete rethinking of what a car's powertrain looks like at a system level. The mechanical complexity moves out and electrical and software complexity moves in. That is a genuinely exciting space to be entering as an engineer.</p>
+      <p style="margin-top:18px;color:rgba(255,255,255,0.7);font-size:13px;">This report was prepared as Task 1 of the Maincrafts Technology Internship Program — Automobile &amp; Electric Vehicles Track.</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <strong>D. Abhiram</strong> (B23ME007) &nbsp;·&nbsp; B.Tech Mechanical Engineering &nbsp;·&nbsp; KITSW, Warangal &nbsp;·&nbsp;
+  Maincrafts Technology Internship | Automobile and Electric Vehicles Track | Task 1 | June 2026
+</div>
+
+</body>
+</html>
